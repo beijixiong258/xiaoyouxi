@@ -1,0 +1,17 @@
+# 构建与本机配置
+/target/
+/web/node_modules/
+/web/dist/
+*.tsbuildinfo
+*.log
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+*.local
+application-local.*
+*.db
+*.db-*
+*.sqlite*
+/data/

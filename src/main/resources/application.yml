@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: xiaoyouxi
+  datasource:
+    url: jdbc:sqlite:${GAME_DATABASE:./xiaoyouxi.db}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+      connection-init-sql: PRAGMA foreign_keys = ON
+  sql:
+    init:
+      mode: always
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  compression:
+    enabled: true
+  address: ${GAME_BIND:127.0.0.1}
+  port: ${GAME_PORT:8080}
+  servlet:
+    session:
+      timeout: 12h
+      cookie:
+        http-only: true
+        same-site: lax
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+# 仅在首次建库时生效。后续由管理员在网页中维护。
+game:
+  name: 小游戏
+  rooms: ["413", "417", "419"]
+  admin-username: ${GAME_ADMIN_USERNAME:admin}
+  admin-nickname: ${GAME_ADMIN_NICKNAME:楼长}

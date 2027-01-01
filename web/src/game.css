@@ -1,0 +1,339 @@
+.xy-game {
+  --ink: #43353a;
+  --muted: #836b5a;
+  --base: #fff8df;
+  --rim: #dfbb88;
+  --line: 2px solid var(--ink);
+  --radius: 14px;
+  --edge: clamp(14px, 2.2vw, 34px);
+  --foot: 24px;
+  --lift: inset 0 3px #fffdf1, inset 0 -4px var(--rim), 0 3px var(--ink), 0 7px 0 #1839471c;
+  position: fixed;
+  isolation: isolate;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  font: 14px/1.35 "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: var(--ink);
+  user-select: none;
+  text-rendering: optimizeLegibility;
+  -webkit-tap-highlight-color: transparent;
+}
+.xy-game *, .xy-game *::before, .xy-game *::after { box-sizing: border-box }
+.xy-game button:where(:not(.map-label)), .xy-game input {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  min-width: 0;
+}
+.xy-game button:where(:not(.map-label)) {
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color .12s, transform .12s, box-shadow .12s;
+  touch-action: manipulation;
+}
+.xy-game button:disabled { opacity: .55; cursor: not-allowed }
+.xy-game button:focus-visible, .xy-game input:focus-visible { outline: 3px solid #267d8e; outline-offset: 3px }
+.xy-game input {
+  background: #fffef5;
+  box-shadow: inset 0 3px #43353a12;
+  border: 1.5px solid #906f57;
+  padding: 11px 12px;
+  width: 100%;
+  flex: 1;
+  border-radius: 9px;
+}
+.xy-game input::placeholder { color: #937e70 }
+.xy-game svg { display: block; flex: none }
+.xy-game small, .xy-game .xy-muted { color: var(--muted); font-size: 12px; font-weight: 500 }
+.xy-game b, .xy-game strong { font-weight: 800 }
+.xy-game .xy-panel, .xy-game .xy-btn {
+  background-color: var(--base);
+  box-shadow: var(--lift);
+  border: var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.xy-game .xy-btn, .xy-game .xy-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+.xy-game .xy-btn { height: 44px; min-width: 44px; padding: 0 13px 3px; gap: 9px; border-radius: 12px }
+.xy-game .xy-btn .lucide { width: 18px; height: 18px }
+.xy-game .xy-btn.xy-primary { --rim: #e89e3e; --base: #ffd36e }
+.xy-game .xy-icon { width: 32px; height: 32px; border-radius: 8px }
+.xy-game .xy-icon svg { stroke-width: 2.35 }
+.xy-game .xy-face { width: 38px; padding: 4px; background: #ffe3ad; border: 1.5px solid #8d634b; border-radius: 10px }
+.xy-game .xy-name { display: grid; text-align: left; gap: 2px; flex: 1; min-width: 0 }
+.xy-game .xy-name > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
+.xy-game .xy-header, .xy-game .xy-footer {
+  position: absolute;
+  left: var(--edge);
+  right: var(--edge);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  gap: 9px;
+}
+.xy-game .xy-header > *, .xy-game .xy-footer > * { pointer-events: auto }
+.xy-game .xy-header { top: max(18px, env(safe-area-inset-top)) }
+.xy-game .xy-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  max-width: 26vw;
+  text-align: left;
+  padding: 6px 18px 9px 12px;
+}
+.xy-game .xy-brand-mark { width: 40px }
+.xy-game .xy-brand span { display: grid; gap: 2px; min-width: 0 }
+.xy-game .xy-brand b { font-size: 17px; letter-spacing: .06em; white-space: nowrap }
+.xy-game .xy-brand small { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.xy-game .xy-rooms, .xy-game .xy-dock {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  padding: 5px 6px 8px;
+  gap: 3px;
+}
+.xy-game .xy-rooms { max-width: 42vw }
+.xy-game .xy-rooms button, .xy-game .xy-tabs button, .xy-game .xy-dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 8px;
+  padding: 9px 15px;
+  color: #755c4c;
+  white-space: nowrap;
+}
+.xy-game .xy-rooms button:first-child { flex-shrink: 0 }
+.xy-game .xy-rooms button span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.xy-game .xy-rooms button[aria-pressed="true"], .xy-game .xy-tabs button[aria-pressed="true"],
+.xy-game .xy-dock button[aria-pressed="true"] {
+  background: #ffd674;
+  color: #543623;
+  box-shadow: inset 0 0 0 1.5px #ae7138, inset 0 -4px #f0b253;
+}
+.xy-game .xy-room-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid #74594e;
+  border-radius: 3px;
+  background: #ff9076;
+  flex: none;
+}
+.xy-game .xy-room-dot.room-1 { background: #7ad5ad }
+.xy-game .xy-room-dot.room-2 { background: #ae9af2 }
+.xy-game .xy-header-tools { display: flex; gap: 10px; align-items: center }
+.xy-game .xy-header-tools .xy-btn { width: 46px; height: 46px; padding: 0 0 3px }
+.xy-game .xy-header-tools .xy-king { --base: #ffe5ab; --rim: #e6af57 }
+.xy-game .xy-header-tools .xy-avatar { --base: #e2f5df; --rim: #93ccae }
+.xy-game .xy-online { display: flex; gap: 7px; align-items: center; padding: 10px 13px 13px; white-space: nowrap }
+.xy-game .xy-dot { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; border: 1px solid #97846f; background: #d7c9b3 }
+.xy-game .xy-dot.live { border-color: #448263; background: #5ccb84; box-shadow: 0 0 0 3px #5ccb8424 }
+.xy-game .xy-notices {
+  position: absolute;
+  top: 96px;
+  left: 50%;
+  width: max-content;
+  max-width: min(560px, 80%);
+  z-index: 8;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.xy-game .xy-notice {
+  pointer-events: auto;
+  --base: #ffedb2;
+  --rim: #efbe73;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 7px 13px 10px;
+  text-align: left;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.xy-game .xy-camera {
+  position: absolute;
+  right: var(--edge);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 9;
+}
+.xy-game .xy-camera-list { display: grid; gap: 2px; padding: 5px 4px 8px }
+.xy-game .xy-camera-list .xy-icon { width: 36px; height: 36px }
+.xy-game .xy-camera-list svg { width: 19px; height: 19px }
+.xy-game .xy-camera-list hr { width: 23px; height: 1.5px; border: 0; margin: 3px auto; background: #ddc19e }
+.xy-game .xy-camera-toggle { display: none }
+.xy-game .xy-footer { bottom: max(var(--foot), env(safe-area-inset-bottom)); min-height: 72px }
+.xy-game .xy-chat-preview { display: flex; align-items: center; gap: 12px; padding: 9px 15px 12px; width: min(26vw, 286px) }
+.xy-game .xy-chat-icon { position: relative }
+.xy-game .xy-chat-icon i {
+  position: absolute;
+  top: -4px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  font: 700 11px/16px sans-serif;
+  color: white;
+  border: 1px solid var(--ink);
+  border-radius: 20px;
+  background: #ea6053;
+}
+.xy-game .xy-dock { border-radius: 17px; gap: 6px; padding: 6px 9px 9px }
+.xy-game .xy-dock button { flex-direction: column; gap: 3px; padding: 5px 10px; min-width: 62px; color: var(--ink); font-size: 13px }
+.xy-game .xy-dock svg { width: 32px; height: 32px }
+.xy-game .xy-time { display: flex; align-items: center; gap: 10px; padding: 10px 14px 13px; font-size: 18px; font-variant-numeric: tabular-nums }
+.xy-game .xy-time span { padding-right: 12px; border-right: 2px solid #e5c593 }
+.xy-game .xy-scrim { position: absolute; z-index: 15; inset: 0; background: #50434112 }
+.xy-game .xy-window {
+  z-index: 16;
+  position: absolute;
+  top: max(96px, env(safe-area-inset-top));
+  right: var(--edge);
+  width: min(362px, 100vw - var(--edge)*2);
+  max-height: calc(100dvh - 120px);
+  padding: 15px 18px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  animation: xy-enter .16s ease-out;
+}
+@keyframes xy-enter { from { opacity: 0; transform: translateY(5px) } }
+.xy-game .xy-window.on-left { left: var(--edge); right: auto; bottom: max(var(--foot), env(safe-area-inset-bottom)); top: auto }
+.xy-game .xy-window header {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed #dcc6a2;
+}
+.xy-game .xy-window header strong { flex: 1; font-size: 17px }
+.xy-game .xy-window h3 { margin: 5px 0; font-size: 14px; display: flex; gap: 8px; align-items: center; overflow-wrap: anywhere }
+.xy-game .xy-scroll { min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #e0bb8f transparent; overscroll-behavior: contain }
+.xy-game .xy-stack { display: flex; flex-direction: column; gap: 12px; padding: 2px 4px 7px; flex-shrink: 1 }
+.xy-game .xy-stack > * { flex-shrink: 0 }
+.xy-game .xy-group, .xy-game .xy-tabs { display: flex; gap: 8px }
+.xy-game .xy-group .xy-btn, .xy-game .xy-tabs button { flex: 1 }
+.xy-game .xy-tabs { border-radius: 10px; background: #f5e6c9; padding: 3px; gap: 3px }
+.xy-game .xy-tabs button { padding: 7px }
+.xy-game .xy-roster + .xy-roster { margin-top: 14px }
+.xy-game .xy-roster h3 small { margin-left: auto }
+.xy-game .xy-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px; border-radius: 10px }
+.xy-game .xy-profile { display: flex; align-items: center; gap: 14px; background: #f6e7ca; border-radius: 11px; padding: 12px }
+.xy-game .xy-profile .xy-face { width: 68px; flex: none; background: #c3e6de }
+.xy-game .xy-profile div { display: grid; min-width: 0; gap: 4px; overflow-wrap: anywhere }
+.xy-game .xy-profile b { font-size: 16px }
+.xy-game .xy-profile small { display: flex; align-items: center; gap: 6px }
+.xy-game .xy-active-card {
+  display: grid; gap: 5px; padding: 10px 14px; line-height: 1.5; border-radius: 10px;
+  background: #d8edf5; color: #294d66; overflow-wrap: anywhere;
+}
+.xy-game .xy-active-card.casual { background: #d8f0d9; color: #315c4f }
+.xy-game .xy-active-card strong { font-size: 12px }
+.xy-game .xy-active-card span { user-select: text; font-weight: 600; white-space: pre-wrap }
+.xy-game .xy-profile i { margin: 0 3px }
+.xy-game .xy-swatches { display: flex; justify-content: space-between; margin-bottom: 5px; flex-wrap: wrap; gap: 4px }
+.xy-game .xy-swatches button { display: grid; place-items: center; width: 30px; height: 30px; border: var(--line); border-radius: 9px; box-shadow: inset 0 -3px #0002 }
+.xy-game .xy-toggle { display: flex; align-items: center; gap: 12px; padding: 7px 0 }
+.xy-game .xy-toggle svg { width: 20px }
+.xy-game .xy-toggle i { display: flex; padding: 2px; width: 44px; height: 24px; margin-left: auto; background: #e2d1b8; border: 2px solid #75604e; border-radius: 14px }
+.xy-game .xy-toggle i::before { content: ""; width: 16px; height: 16px; border-radius: 100%; background: white; box-shadow: 0 1px #73583966; transition: transform .2s }
+.xy-game .xy-toggle[aria-pressed="true"] i { background: #63c397 }
+.xy-game .xy-toggle[aria-pressed="true"] i::before { transform: translateX(20px) }
+.xy-game .xy-stack article { user-select: text; line-height: 1.8; overflow-wrap: anywhere; white-space: pre-wrap; padding: 14px; background: #f9eac7; border-radius: 9px }
+.xy-game .xy-stack article p { margin: 4px 0 }
+.xy-game .xy-messages { user-select: text }
+
+@media (hover: hover) {
+  .xy-game button.xy-btn:hover:not(:disabled), .xy-game button.xy-panel:hover { transform: translateY(-2px); background-color: #ffefc2 }
+  .xy-game .xy-icon:hover, .xy-game .xy-row:hover, .xy-game .xy-tabs button:hover,
+  .xy-game .xy-rooms button:hover, .xy-game .xy-dock button:hover:not(:disabled) { background: #f6e0b1 }
+  .xy-game .xy-swatches button:hover, .xy-game .xy-dock button:hover:not(:disabled) svg { transform: translateY(-2px) }
+}
+.xy-game button.xy-panel:active, .xy-game button.xy-btn:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 -3px var(--rim), 0 1px var(--ink) }
+@media (max-width: 960px) {
+  .xy-game .xy-rooms button { padding: 8px 10px; gap: 5px }
+  .xy-game .xy-header-tools { gap: 7px }
+  .xy-game .xy-brand { gap: 7px; padding: 7px 10px 10px }
+  .xy-game .xy-brand b { font-size: 15px }
+  .xy-game .xy-brand-mark { width: 32px }
+  .xy-game .xy-online { padding-inline: 9px; font-size: 13px }
+  .xy-game .xy-time { padding-inline: 10px; gap: 6px; font-size: 16px }
+  .xy-game .xy-time span { padding-right: 8px }
+}
+@media (max-width: 785px) {
+  .xy-game { --edge: 12px; --foot: 16px }
+  .xy-game .xy-header { top: max(12px, env(safe-area-inset-top)) }
+  .xy-game .xy-brand { max-width: 45vw; padding: 6px 10px 9px }
+  .xy-game .xy-brand b { font-size: 14px }
+  .xy-game .xy-brand small { font-size: 10px }
+  .xy-game .xy-header-tools .xy-btn { min-width: 37px; width: 39px; height: 40px; border-radius: 10px }
+  .xy-game .xy-header-tools svg { width: 26px }
+  .xy-game .xy-online { padding: 10px 7px 12px; gap: 5px; font-size: 12px }
+  .xy-game .xy-rooms { top: 62px; max-width: 100%; padding: 3px 4px 6px; gap: 2px }
+  .xy-game .xy-rooms button { font-size: 13px; padding: 7px 11px }
+  .xy-game .xy-chat-preview { width: 48px; padding: 5px 6px 8px; justify-content: center }
+  .xy-game .xy-chat-preview .xy-name, .xy-game .xy-time span, .xy-game .xy-time .lucide { display: none }
+  .xy-game .xy-time { padding: 7px 8px 10px }
+  .xy-game .xy-dock { padding: 4px 5px 7px; gap: 3px }
+  .xy-game .xy-dock button { min-width: clamp(41px, 13vw, 58px); padding: 4px; font-size: 12px }
+  .xy-game .xy-dock button svg { width: 27px; height: 27px }
+  .xy-game .xy-notices { top: 127px; max-width: 94%; font-size: 12px }
+  .xy-game .xy-camera { top: auto; bottom: 104px; transform: none }
+  .xy-game .xy-camera-list { display: none; margin-bottom: 12px }
+  .xy-game .xy-camera-toggle { display: flex; padding: 0 0 3px; height: 40px; min-width: 41px; margin-left: auto }
+  .xy-game .xy-camera.open .xy-camera-list { display: grid }
+  .xy-game .xy-window, .xy-game .xy-window.on-left {
+    left: auto; top: auto; right: var(--edge);
+    bottom: max(var(--foot), env(safe-area-inset-bottom)); max-height: calc(100dvh - 42px);
+  }
+  .xy-game .xy-window.on-left { left: var(--edge); right: auto }
+  .xy-game input { font-size: 16px }
+}
+@media (max-width: 365px) {
+  .xy-game { --edge: 7px }
+  .xy-game .xy-brand-mark { display: none }
+  .xy-game .xy-rooms button { padding: 7px }
+  .xy-game .xy-dock button { min-width: 39px }
+  .xy-game .xy-avatar { min-width: 32px }
+  .xy-game .xy-chat-preview, .xy-game .xy-time { width: 39px; padding-inline: 4px }
+  .xy-game .xy-chat-preview svg { width: 26px }
+}
+@media (max-height: 490px) {
+  .xy-game { --foot: 8px }
+  .xy-game .xy-header { top: 8px }
+  .xy-game .xy-rooms { top: 4px; max-width: 38%; padding: 3px 4px 6px }
+  .xy-game .xy-rooms button { padding: 7px 5px }
+  .xy-game .xy-rooms .xy-room-dot { display: none }
+  .xy-game .xy-brand { max-width: 24%; padding: 7px 8px 10px }
+  .xy-game .xy-brand b { font-size: 12px }
+  .xy-game .xy-brand small, .xy-game .xy-brand-mark { display: none }
+  .xy-game .xy-online { gap: 4px; font-size: 11px; padding-inline: 4px }
+  .xy-game .xy-header-tools .xy-btn { width: 33px; min-width: 33px; height: 36px }
+  .xy-game .xy-header-tools .xy-btn svg { width: 25px }
+  .xy-game .xy-notices { top: 59px }
+  .xy-game .xy-camera { top: 50%; bottom: auto; transform: translateY(-50%); display: flex; gap: 8px; align-items: center }
+  .xy-game .xy-camera-list { display: none; margin-bottom: 0 }
+  .xy-game .xy-camera-toggle { display: flex }
+  .xy-game .xy-camera.open .xy-camera-list { display: flex }
+  .xy-game .xy-camera-list hr { display: none }
+  .xy-game .xy-window, .xy-game .xy-window.on-left { max-height: calc(100dvh - 28px); top: 10px; bottom: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xy-game *, .xy-game *::before, .xy-game *::after { transition: none !important; animation: none !important }
+}
